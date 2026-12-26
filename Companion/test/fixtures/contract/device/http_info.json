@@ -1,0 +1,1 @@
+{"name":"VisionX V1","apiVersion":2,"firmware":"1.5.0","authRequired":true,"pairingCodeExists":true,"deviceId":"vx-0123456789ab","cardId":"0011223344556677","bootId":"9f8e7d6c","displayWindowPages":7,"displayTextMaxBytes":480,"time":{"valid":true,"epochMs":1765600000250},"features":["range","crc32","mediaIndex","after","analysisGuard"]}

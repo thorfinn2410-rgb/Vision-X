@@ -1,0 +1,11 @@
+.pio/
+.vscode/
+.DS_Store
+compile_commands.json
+# Local secrets: never commit Wi-Fi passwords or keys.
+secrets.h
+*.secrets
+include/secrets*.h
+.env
+# Generated reading copy of the whole source (tools/make_single_file.py).
+VisionX_V1_full_source.txt

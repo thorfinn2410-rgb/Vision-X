@@ -1,0 +1,360 @@
+[
+  {
+    "name": "summary-padded-then-answer",
+    "body": {
+      "text": "Summary\nA cup of coffee.\n\nFull answer\nA white cup of black\ncoffee stands on a\nwooden table.",
+      "durationMs": 60000,
+      "answerId": 1,
+      "firstPage": 0,
+      "totalPages": 3,
+      "page": 0,
+      "manual": true,
+      "requestId": 7
+    },
+    "expect": {
+      "pages": 3,
+      "lines": [
+        "Summary",
+        "A cup of coffee.",
+        "",
+        "Full answer",
+        "A white cup of black",
+        "coffee stands on a",
+        "wooden table."
+      ]
+    }
+  },
+  {
+    "name": "website-job-no-request-id",
+    "body": {
+      "text": "Summary\nA desk with a laptop.\n\nFull answer\nA desk with a laptop\nand a mug.",
+      "durationMs": 60000,
+      "answerId": 2,
+      "firstPage": 0,
+      "totalPages": 2,
+      "page": 0,
+      "manual": true
+    },
+    "expect": {
+      "pages": 2,
+      "lines": [
+        "Summary",
+        "A desk with a laptop.",
+        "",
+        "Full answer",
+        "A desk with a laptop",
+        "and a mug."
+      ]
+    }
+  },
+  {
+    "name": "long-answer-first-window",
+    "body": {
+      "text": "Summary\nA red bicycle leans\nagainst a brick wall\nby a green door.\n\n\nFull answer\n1. The red bicycle\nleans against a. 2.\nLeans against a brick\nwall near green. 3.\nBrick wall near green\ndoor while small dog.\n4. Green door while\nsmall dog waits the\nred bicycle. 5. Small\ndog waits the red\nbicycle leans against\na brick. 6. The red\nbicycle leans against\na. 7. Leans against a",
+      "durationMs": 60000,
+      "answerId": 3,
+      "firstPage": 0,
+      "totalPages": 35,
+      "page": 0,
+      "manual": true,
+      "requestId": 8
+    },
+    "expect": {
+      "pages": 7,
+      "lines": [
+        "Summary",
+        "A red bicycle leans",
+        "against a brick wall",
+        "by a green door.",
+        "",
+        "",
+        "Full answer",
+        "1. The red bicycle",
+        "leans against a. 2.",
+        "Leans against a brick",
+        "wall near green. 3.",
+        "Brick wall near green",
+        "door while small dog.",
+        "4. Green door while",
+        "small dog waits the",
+        "red bicycle. 5. Small",
+        "dog waits the red",
+        "bicycle leans against",
+        "a brick. 6. The red",
+        "bicycle leans against",
+        "a. 7. Leans against a"
+      ]
+    }
+  },
+  {
+    "name": "long-answer-middle-window",
+    "body": {
+      "text": "brick wall near\ngreen. 8. Brick wall\nnear green door while\nsmall dog. 9. Green\ndoor while small dog\nwaits the red\nbicycle. 10. Small\ndog waits the red\nbicycle leans against\na brick. 11. The red\nbicycle leans against\na. 12. Leans against\na brick wall near\ngreen. 13. Brick wall\nnear green door while\nsmall dog. 14. Green\ndoor while small dog\nwaits the red\nbicycle. 15. Small\ndog waits the red\nbicycle leans against",
+      "durationMs": 60000,
+      "answerId": 3,
+      "firstPage": 7,
+      "totalPages": 35,
+      "page": 7,
+      "manual": true,
+      "requestId": 8
+    },
+    "expect": {
+      "pages": 7,
+      "lines": [
+        "brick wall near",
+        "green. 8. Brick wall",
+        "near green door while",
+        "small dog. 9. Green",
+        "door while small dog",
+        "waits the red",
+        "bicycle. 10. Small",
+        "dog waits the red",
+        "bicycle leans against",
+        "a brick. 11. The red",
+        "bicycle leans against",
+        "a. 12. Leans against",
+        "a brick wall near",
+        "green. 13. Brick wall",
+        "near green door while",
+        "small dog. 14. Green",
+        "door while small dog",
+        "waits the red",
+        "bicycle. 15. Small",
+        "dog waits the red",
+        "bicycle leans against"
+      ]
+    }
+  },
+  {
+    "name": "long-answer-last-window",
+    "body": {
+      "text": "small dog. 39. Green\ndoor while small dog\nwaits the red\nbicycle. 40. Small\ndog waits the red\nbicycle leans against\na brick.",
+      "durationMs": 60000,
+      "answerId": 3,
+      "firstPage": 32,
+      "totalPages": 35,
+      "page": 32,
+      "manual": true,
+      "requestId": 8
+    },
+    "expect": {
+      "pages": 3,
+      "lines": [
+        "small dog. 39. Green",
+        "door while small dog",
+        "waits the red",
+        "bicycle. 40. Small",
+        "dog waits the red",
+        "bicycle leans against",
+        "a brick."
+      ]
+    }
+  },
+  {
+    "name": "long-answer-last-page",
+    "body": {
+      "text": "a brick.",
+      "durationMs": 60000,
+      "answerId": 3,
+      "firstPage": 34,
+      "totalPages": 35,
+      "page": 34,
+      "manual": true,
+      "requestId": 8
+    },
+    "expect": {
+      "pages": 1,
+      "lines": [
+        "a brick."
+      ]
+    }
+  },
+  {
+    "name": "long-answer-scroll-back",
+    "body": {
+      "text": "Leans against a brick\nwall near green. 3.\nBrick wall near green\ndoor while small dog.\n4. Green door while\nsmall dog waits the\nred bicycle. 5. Small\ndog waits the red\nbicycle leans against\na brick. 6. The red\nbicycle leans against\na. 7. Leans against a\nbrick wall near\ngreen. 8. Brick wall\nnear green door while\nsmall dog. 9. Green\ndoor while small dog\nwaits the red\nbicycle. 10. Small\ndog waits the red\nbicycle leans against",
+      "durationMs": 60000,
+      "answerId": 3,
+      "firstPage": 3,
+      "totalPages": 35,
+      "page": 9,
+      "manual": true,
+      "requestId": 8
+    },
+    "expect": {
+      "pages": 7,
+      "lines": [
+        "Leans against a brick",
+        "wall near green. 3.",
+        "Brick wall near green",
+        "door while small dog.",
+        "4. Green door while",
+        "small dog waits the",
+        "red bicycle. 5. Small",
+        "dog waits the red",
+        "bicycle leans against",
+        "a brick. 6. The red",
+        "bicycle leans against",
+        "a. 7. Leans against a",
+        "brick wall near",
+        "green. 8. Brick wall",
+        "near green door while",
+        "small dog. 9. Green",
+        "door while small dog",
+        "waits the red",
+        "bicycle. 10. Small",
+        "dog waits the red",
+        "bicycle leans against"
+      ]
+    }
+  },
+  {
+    "name": "word-longer-than-a-line",
+    "body": {
+      "text": "Summary\nA long word.\n\nFull answer\nIt reads Supercalifra\ngilisticexpialidociou\ns-and-even-longer on\nthe sign.",
+      "durationMs": 60000,
+      "answerId": 4,
+      "firstPage": 0,
+      "totalPages": 3,
+      "page": 0,
+      "manual": true,
+      "requestId": 9
+    },
+    "expect": {
+      "pages": 3,
+      "lines": [
+        "Summary",
+        "A long word.",
+        "",
+        "Full answer",
+        "It reads Supercalifra",
+        "gilisticexpialidociou",
+        "s-and-even-longer on",
+        "the sign."
+      ]
+    }
+  },
+  {
+    "name": "non-ascii-folded",
+    "body": {
+      "text": "Summary\nCafe creme - 2,50\nEUR.\nFull answer\n\"Naive\" facade: Sao\nPaulo, 25degC...\nUnicode ss AE. ???? ?\nend.",
+      "durationMs": 60000,
+      "answerId": 5,
+      "firstPage": 0,
+      "totalPages": 3,
+      "page": 0,
+      "manual": true,
+      "requestId": 10
+    },
+    "expect": {
+      "pages": 3,
+      "lines": [
+        "Summary",
+        "Cafe creme - 2,50",
+        "EUR.",
+        "Full answer",
+        "\"Naive\" facade: Sao",
+        "Paulo, 25degC...",
+        "Unicode ss AE. ???? ?",
+        "end."
+      ]
+    }
+  },
+  {
+    "name": "exactly-full-7-page-window",
+    "body": {
+      "text": "Summary\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nFull answer\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst\nabcdefghij klmnopqrst",
+      "durationMs": 60000,
+      "answerId": 6,
+      "firstPage": 0,
+      "totalPages": 7,
+      "page": 0,
+      "manual": true,
+      "requestId": 11
+    },
+    "expect": {
+      "pages": 7,
+      "lines": [
+        "Summary",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "Full answer",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst",
+        "abcdefghij klmnopqrst"
+      ]
+    }
+  },
+  {
+    "name": "already-analysing",
+    "body": {
+      "text": "Already analysing",
+      "durationMs": 8000,
+      "requestId": 12
+    },
+    "expect": {
+      "pages": 1,
+      "lines": [
+        "Already analysing"
+      ]
+    }
+  },
+  {
+    "name": "no-answer-received",
+    "body": {
+      "text": "No answer received",
+      "durationMs": 8000,
+      "requestId": 13
+    },
+    "expect": {
+      "pages": 1,
+      "lines": [
+        "No answer received"
+      ]
+    }
+  },
+  {
+    "name": "error-key-rejected",
+    "body": {
+      "text": "AI error: key rejected",
+      "durationMs": 8000,
+      "requestId": 14
+    },
+    "expect": {
+      "pages": 1,
+      "lines": [
+        "AI error: key",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "name": "error-wrapping-to-two-lines",
+    "body": {
+      "text": "AI error: no API key on the computer",
+      "durationMs": 8000,
+      "requestId": 15
+    },
+    "expect": {
+      "pages": 1,
+      "lines": [
+        "AI error: no API key",
+        "on the computer"
+      ]
+    }
+  }
+]

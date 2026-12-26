@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secrets
+secrets.h
+**/secrets*.h
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.pio/
+coverage/
+*.tsbuildinfo
+
+# IDE files
+.vscode/
+
+# Logs
+*.log
+
+# Certificates
+certs/
